@@ -12,9 +12,9 @@ description = "DSlot's card image for the Anbernic RG DS+, how to check it, the 
 
 ## DSlot {{ r.version }}
 
-The fourth beta, released {{ r.date }}: GBA DS, screen looks for the DS, GBA and Game Boy,
-and a low-battery warning. Everything planned for 0.1.0 is in, and the betas from
-here to 0.1.0 bring fixes. For the **Anbernic RG DS+** only. The image is a whole card: DSlot,
+The first beta of DSlot 1.0, released {{ r.date }}: a Home page across every console, artwork
+DSlot fetches itself, games over Wi-Fi and the USB cable, and a much faster start. The betas
+from here to 1.0.0 bring fixes. For the **Anbernic RG DS+** only. The image is a whole card: DSlot,
 its emulators and [nibOS]({{ nib }}/), the streamlined Arch Linux they are based on. Write it to a microSD card
 of 16 GB or more with Raspberry Pi Imager or `dd`, or with balenaEtcher once it is unpacked:
 [Installing](@/manual/install.md) has every step. A DS+ already running DSlot (0.1.0-alpha1 or
@@ -76,21 +76,31 @@ them; to write a card, use the `.img.xz`.
 
 ## Release notes
 
-What changed since 0.1.0-beta3:
+What changed since 0.1.0-beta4:
 
-- **GBA DS**: Game Boy Advance games with their map, race HUD or status screen on the second
-  screen, on DSlot's new GBA DS page: the 51 games in `Roms/GBA` that
-  [GBA DS](https://github.com/kyannon/gba-ds) 1.5 supports, with their regional releases. Back
-  opens nibOS's menu; Menu saves and quits. Saves are kept apart, in `Saves/GBADS/`
-  ([GBA DS](@/manual/games.md#gba-ds)).
-- **Screen looks**: DS and GBA games (DSperate) get LCD looks (grid, scanlines, soft,
-  subpixels) and the GBA's own colours; Game Boy games (inkdot) get a *Screen texture* setting,
-  by default like the model's own screen ([Screen looks](@/manual/games.md#screen-looks)).
-- **A low-battery warning and a safe power-off**: a notice and a blinking red LED at 10% and
-  5%; at 2% the DS+ saves your game and powers off.
-- **Asleep too long, the DS+ really powers off**, and a tap of power starts it, also after a
-  sleep.
-- **Linux 7.3.4**, the stable release, in place of a 7.3 release candidate.
+- **Home** (DSlot 1.0.0-beta1): a page with every console's games together, by Recent,
+  Favourites, Rating or Name. The same four choices are on every console's page.
+- **Artwork DSlot fetches itself** (Game, Console and System → Artwork): boxes, cart labels
+  and discs for the games on your cards, in the background, from Libretro Thumbnails, GameTDB,
+  art.slot-cfw.fyi and LaunchBox's games database.
+- **Receive games over Wi-Fi** (Network → Receive games): games sent from a phone or computer
+  with LocalSend land in the right console's folder. Off until you turn it on.
+- **Copy games over the USB cable**: hold Menu and plug a computer into the port marked USB,
+  and the cards appear on the computer as drives. Eject or unplug to return. Checked with a
+  Mac; Windows is still to be checked.
+- **Grid sizes** from Small to Extra large, **discs that spin** as a game starts, and
+  "Starting…" or "Resuming…" with the game's name as it goes in.
+- **A much faster start and power-off.**
+- **Faster DS and PSP games**: DSperate's high-resolution 3D is drawn in one pass; PPSSPP and
+  the other GPU-drawn cores are built for the DS+'s CPU; PSP sound no longer crackles when
+  frames are skipped.
+- **"Saving your place…"** on the top screen as any game saves on the way out.
+- **Linux 7.3.6** and **Mesa 26.3.1**; sleep and power-off are more reliable.
+
+[0.1.0-beta4](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta4) brought GBA DS
+([GBA DS](@/manual/games.md#gba-ds)), screen looks for DS, GBA and Game Boy games
+([Screen looks](@/manual/games.md#screen-looks)), and a low-battery warning with a safe
+power-off.
 
 [0.1.0-beta3](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta3) brought:
 
@@ -141,15 +151,16 @@ image, and for at least three years after this release was last offered:
 | Part | Source |
 |---|---|
 | nibOS: kernel and U-Boot patches, device tree, hardware layer, tools | [abradburne/nibos](https://github.com/abradburne/nibos/tree/{{ r.tag }}) at `{{ r.tag }}` |
-| DSlot | [abradburne/DSlot](https://github.com/abradburne/DSlot/tree/007a375) at `007a375` (0.7.1 and its GBA DS page) |
-| DSperate | [abradburne/DSperate](https://github.com/abradburne/DSperate/tree/d4777cc9) at `d4777cc9` |
-| GBA DS | [abradburne/gba-ds](https://github.com/abradburne/gba-ds/tree/fe366b9) at `fe366b9` (nibOS's fork of GBA DS 1.5), with mGBA in the release's source |
-| inkdot | [abradburne/inkdot](https://github.com/abradburne/inkdot/tree/227fee9) at `227fee9` |
-| nibcase | [abradburne/nibcase](https://github.com/abradburne/nibcase/tree/c2a8fd3) at `c2a8fd3` (0.3.2) |
-| inktick | [abradburne/inktick](https://github.com/abradburne/inktick/tree/e8eeec9) at `e8eeec9` |
-| nibkit | [abradburne/nibkit](https://github.com/abradburne/nibkit), at the tags the projects pin: `v0.5.0` (DSlot), `v0.4.1` (the emulators) |
-| Arch Linux ARM packages, the libretro cores | Their source packages, attached to the [release]({{ r.url }}) as `nibos-{{ r.version }}-sources-*.tar.zst`, with `SOURCES.md` saying what is where |
+| DSlot | [abradburne/DSlot](https://github.com/abradburne/DSlot/tree/v1.0.0-beta1) at `v1.0.0-beta1` (`00bc80b`) |
+| DSperate | [abradburne/DSperate](https://github.com/abradburne/DSperate/tree/340bc241) at `340bc241` |
+| GBA DS | [abradburne/gba-ds](https://github.com/abradburne/gba-ds/tree/266b349) at `266b349` (nibOS's fork of GBA DS 1.5), built with [mGBA](https://github.com/mgba-emu/mgba/tree/143adf5aa2a60c6036810b0cd72445e13d74b0e6) at `143adf5` |
+| inkdot | [abradburne/inkdot](https://github.com/abradburne/inkdot/tree/c2d7452) at `c2d7452` |
+| nibcase | [abradburne/nibcase](https://github.com/abradburne/nibcase/tree/3527174) at `3527174` |
+| inktick | [abradburne/inktick](https://github.com/abradburne/inktick/tree/8a239d8) at `8a239d8` |
+| nibkit | [abradburne/nibkit](https://github.com/abradburne/nibkit), at the tags the projects pin: `v0.5.0` (DSlot), `v0.4.1` (nibcase, inkdot), `v0.6.1` (inktick, and DSperate's and GBA DS's menu) |
+| Arch Linux ARM packages | Arch Linux ARM's and Arch Linux's own source for each package, at the version in `packages.txt`; a copy on request, in nibOS's [issues](https://github.com/abradburne/nibos/issues) |
+| The libretro cores | Each core's PKGBUILD in nibcase's [`packaging/cores/`](https://github.com/abradburne/nibcase/tree/3527174/packaging/cores), which names the upstream commit it builds |
 
-The kernel is mainline Linux 7.3.4 (`7595a62`) with the patches in nibOS's `kernel/`,
+The kernel is mainline Linux 7.3.6 (`1a03888`) with the patches in nibOS's `kernel/`,
 `socs/rk3568/kernel/` and `boards/rg-ds-plus/kernel/`; U-Boot is v2026.10 with the patches in
 `uboot/`, `socs/rk3568/uboot/` and `boards/rg-ds-plus/uboot/`.
