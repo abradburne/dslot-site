@@ -15,6 +15,8 @@ Asleep on battery for an hour, the DS+ saves the game and powers off, so the bat
 the charger it sleeps on. DSlot's menu → System → Power → **Power off when asleep** sets how
 long, from 15 minutes to a day, or Never.
 
+After timed power-off, hold power for about one second, release, and wait for startup.
+
 ## The power menu
 
 **Hold power for a second**: Sleep, Restart, Power off, Cancel. During a game, the game is saved

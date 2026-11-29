@@ -12,9 +12,7 @@ description = "DSlot's card image for the Anbernic RG DS+, how to check it, the 
 
 ## DSlot {{ r.version }}
 
-The first beta of DSlot 1.0, released {{ r.date }}: a Home page across every console, artwork
-DSlot fetches itself, games over Wi-Fi and the USB cable, and a much faster start. The betas
-from here to 1.0.0 bring fixes. For the **Anbernic RG DS+** only. The image is a whole card: DSlot,
+The second beta of DSlot 1.0 brings update notifications to the shelf and fixes timed power-off on battery. Released {{ r.date }}. For the **Anbernic RG DS+** only. The image is a whole card: DSlot,
 its emulators and [nibOS]({{ nib }}/), the streamlined Arch Linux they are based on. Write it to a microSD card
 of 16 GB or more with Raspberry Pi Imager or `dd`, or with balenaEtcher once it is unpacked:
 [Installing](@/manual/install.md) has every step. A DS+ already running DSlot (0.1.0-alpha1 or
@@ -65,7 +63,7 @@ them; to write a card, use the `.img.xz`.
 
 ## What's in it
 
-- **DSlot 0.7.1**, the game shelf, and the emulators: DSperate (DS, GBA), GBA DS (GBA games
+- **DSlot {{ r.version }}**, the game shelf, and the emulators: DSperate (DS, GBA), GBA DS (GBA games
   with a second screen), inkdot (Game Boy, Game Boy Color), nibcase 0.3.2 with its emulator cores (SNES, NES, Famicom Disk System, Mega
   Drive, Mega-CD, 32X, Pico, Master System, SG-1000, Game Gear, PC Engine and PC Engine CD,
   PlayStation, PSP, Arcade, Atari Lynx, Neo Geo Pocket, WonderSwan, Game & Watch), inktick (Game & Watch, a preview), and PortMaster
@@ -76,26 +74,13 @@ them; to write a card, use the `.img.xz`.
 
 ## Release notes
 
-What changed since 0.1.0-beta4:
+Changes since 1.0.0-beta1
 
-- **Home** (DSlot 1.0.0-beta1): a page with every console's games together, by Recent,
-  Favourites, Rating or Name. The same four choices are on every console's page.
-- **Artwork DSlot fetches itself** (Game, Console and System → Artwork): boxes, cart labels
-  and discs for the games on your cards, in the background, from Libretro Thumbnails, GameTDB,
-  art.slot-cfw.fyi and LaunchBox's games database.
-- **Receive games over Wi-Fi** (Network → Receive games): games sent from a phone or computer
-  with LocalSend land in the right console's folder. Off until you turn it on.
-- **Copy games over the USB cable**: hold Menu and plug a computer into the port marked USB,
-  and the cards appear on the computer as drives. Eject or unplug to return. Checked with a
-  Mac; Windows is still to be checked.
-- **Grid sizes** from Small to Extra large, **discs that spin** as a game starts, and
-  "Starting…" or "Resuming…" with the game's name as it goes in.
-- **A much faster start and power-off.**
-- **Faster DS and PSP games**: DSperate's high-resolution 3D is drawn in one pass; PPSSPP and
-  the other GPU-drawn cores are built for the DS+'s CPU; PSP sound no longer crackles when
-  frames are skipped.
-- **"Saving your place…"** on the top screen as any game saves on the way out.
-- **Linux 7.3.6** and **Mesa 26.3.1**; sleep and power-off are more reliable.
+- **Update notifications.** With Wi-Fi connected at boot or wake, the shelf shows a six-second toast when it finds a newer release. If you are playing, the notice waits until you return to the shelf. Open **System → Update** to download it.
+- **Timed power-off.** After the sleep timer shuts down the DS+, hold power for about one second and release to start it again. This worked on the first press in a 15-minute test on the RG DS+.
+- **Clearer system messages.** Notices open with the message itself. Help, settings and update screens use the DSlot name.
+
+[1.0.0-beta1](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta1) introduced the faster boot, Wi-Fi game transfers and USB card sharing.
 
 [0.1.0-beta4](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta4) brought GBA DS
 ([GBA DS](@/manual/games.md#gba-ds)), screen looks for DS, GBA and Game Boy games
@@ -145,13 +130,15 @@ nibOS are MIT or Apache-2.0 ([Licences](@/licences.md)). Three emulator cores, *
 **FinalBurn Neo** and **PicoDrive**, have non-commercial licences: the DSlot image may not be
 sold, or included in anything sold.
 
-**Source code.** The complete corresponding source for the GPL and LGPL software in this
-image, and for at least three years after this release was last offered:
+**Source code.** The release includes the source bundles for both images. The
+[source manifest]({{ r.download_base }}/nibos-{{ r.version }}-sources-manifest.tsv)
+lists each package, its checksum and the bundle that contains it. See the
+[source guide]({{ r.download_base }}/SOURCES.md) for download and build instructions.
 
 | Part | Source |
 |---|---|
 | nibOS: kernel and U-Boot patches, device tree, hardware layer, tools | [abradburne/nibos](https://github.com/abradburne/nibos/tree/{{ r.tag }}) at `{{ r.tag }}` |
-| DSlot | [abradburne/DSlot](https://github.com/abradburne/DSlot/tree/v1.0.0-beta1) at `v1.0.0-beta1` (`00bc80b`) |
+| DSlot | [abradburne/DSlot](https://github.com/abradburne/DSlot/tree/{{ r.tag }}) at `{{ r.tag }}` (`6179073`) |
 | DSperate | [abradburne/DSperate](https://github.com/abradburne/DSperate/tree/340bc241) at `340bc241` |
 | GBA DS | [abradburne/gba-ds](https://github.com/abradburne/gba-ds/tree/266b349) at `266b349` (nibOS's fork of GBA DS 1.5), built with [mGBA](https://github.com/mgba-emu/mgba/tree/143adf5aa2a60c6036810b0cd72445e13d74b0e6) at `143adf5` |
 | inkdot | [abradburne/inkdot](https://github.com/abradburne/inkdot/tree/c2d7452) at `c2d7452` |
