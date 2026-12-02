@@ -8,7 +8,7 @@ DSlot updates itself from its releases on GitHub, over Wi-Fi. An update replaces
 system in one piece (DSlot, the emulators and the Linux system underneath); **your games, saves and
 settings stay**.
 
-Starting with 1.0.0-beta2, DSlot checks for updates over Wi-Fi at boot and wake. The shelf shows the available version for six seconds, once per version per session. Open **System → Update** to download it. On beta1, open that page and check manually to get beta2.
+Starting with 1.0.0-beta2, DSlot checks for updates over Wi-Fi at boot and wake. The shelf shows the available version for six seconds, once per version per session. Open **System → Update** to download it. On beta1, open that page and check manually to get the latest release.
 
 ## How an update works
 

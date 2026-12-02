@@ -74,11 +74,13 @@ them; to write a card, use the `.img.xz`.
 
 ## Release notes
 
-Changes since 1.0.0-beta1
+Changes since 1.0.0-beta2 (DSlot itself is unchanged at 1.0.0-beta2; these are nibOS fixes)
 
-- **Update notifications.** With Wi-Fi connected at boot or wake, the shelf shows a six-second toast when it finds a newer release. If you are playing, the notice waits until you return to the shelf. Open **System → Update** to download it.
-- **Timed power-off.** After the sleep timer shuts down the DS+, hold power for about one second and release to start it again. This worked on the first press in a 15-minute test on the RG DS+.
-- **Clearer system messages.** Notices open with the message itself. Help, settings and update screens use the DSlot name.
+- **Power-off is reliable again.** After a power-off, including the timed one after a long sleep on battery, the DS+ could need a long hold of the power key to start. A short press starts it now; checked with a 1-minute timed power-off after updating.
+- **Battery percentage after Battery Protect.** Turning Battery Protect off no longer makes the percentage jump to 100%, and a percentage that drifted while protection held the charge corrects itself once charging ends.
+- **Updates with a big game library.** An update no longer stops at "couldn't keep /home" when DSlot's cache of game pictures is large. This already applies to updating to beta3.
+
+[1.0.0-beta2](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta2) brought update notifications on the shelf and a more reliable timed power-off.
 
 [1.0.0-beta1](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta1) introduced the faster boot, Wi-Fi game transfers and USB card sharing.
 
